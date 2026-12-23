@@ -28,15 +28,20 @@ const site = (await getEntry("site", "site"))!.data;
           <button class="btn btn-secondary instagram-next" type="button" aria-label="Post successivo">→</button>
         </div>
       </div>
-      <div class="instagram-carousel overflow-x-auto" tabindex="0" aria-label="Carosello dei post Instagram">
-        <div class="flex snap-x snap-mandatory gap-6">
+
+      <div
+        class="instagram-carousel mx-auto max-w-[424px] overflow-x-auto overflow-y-hidden"
+        tabindex="0"
+        aria-label="Carosello dei post Instagram"
+      >
+        <div class="instagram-carousel-track flex snap-x snap-mandatory gap-6">
           {instagramPosts.map((url) => (
-            <div class="w-full shrink-0 snap-center md:w-[min(100%,540px)]">
+            <div class="flex w-full max-w-[400px] shrink-0 snap-center justify-center overflow-hidden">
               <blockquote
                 class="instagram-media"
                 data-instgrm-permalink={url}
                 data-instgrm-version="14"
-                style="background:#fff; border:0; border-radius:4px; box-shadow:none; margin:0; max-width:540px; min-width:280px; padding:0; width:100%;"
+                style="background:#fff; border:0; border-radius:4px; box-shadow:none; margin:0 auto; max-width:400px; min-width:0; padding:0; width:100%;"
               ></blockquote>
             </div>
           ))}
@@ -46,14 +51,14 @@ const site = (await getEntry("site", "site"))!.data;
 
     <div class="mt-16">
       <h3 class="font-titoli font-semibold text-verde">Gli ultimi post</h3>
-      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mx-auto mt-6 grid max-w-[880px] grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:gap-8">
         {instagramPosts.map((url) => (
-          <div class="min-w-0">
+          <div class="flex min-w-0 justify-center overflow-hidden">
             <blockquote
               class="instagram-media"
               data-instgrm-permalink={url}
               data-instgrm-version="14"
-              style="background:#fff; border:0; border-radius:4px; box-shadow:none; margin:0; max-width:540px; min-width:0; padding:0; width:100%;"
+              style="background:#fff; border:0; border-radius:4px; box-shadow:none; margin:0 auto; max-width:400px; min-width:0; padding:0; width:100%;"
             ></blockquote>
           </div>
         ))}
@@ -62,6 +67,19 @@ const site = (await getEntry("site", "site"))!.data;
   </div>
 </section>
 
+<style>
+  /*
+   * Instagram genera iframe autonomi dopo il caricamento dello script.
+   * Queste regole li mantengono entro la larghezza dei rispettivi contenitori.
+   */
+  :global(.instagram-media-rendered) {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+</style>
+
 <script>
   const carousel = document.querySelector(".instagram-carousel");
   const previous = document.querySelector(".instagram-prev");
@@ -69,10 +87,13 @@ const site = (await getEntry("site", "site"))!.data;
 
   if (carousel instanceof HTMLElement) {
     const move = (direction: number) => {
-      const firstSlide = carousel.querySelector(":scope > div > div");
-      const gap = 24;
-      const slideWidth = firstSlide instanceof HTMLElement ? firstSlide.getBoundingClientRect().width : carousel.clientWidth;
-      carousel.scrollBy({ left: direction * (slideWidth + gap), behavior: "smooth" });
+      const firstSlide = carousel.querySelector(".instagram-carousel-track")?.firstElementChild;
+      const slideWidth =
+        firstSlide instanceof HTMLElement
+          ? firstSlide.getBoundingClientRect().width
+          : carousel.clientWidth;
+
+      carousel.scrollBy({ left: direction * (slideWidth + 24), behavior: "smooth" });
     };
 
     previous?.addEventListener("click", () => move(-1));
