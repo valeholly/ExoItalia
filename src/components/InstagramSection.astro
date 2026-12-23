@@ -1,5 +1,8 @@
 ---
 import { instagramPosts } from "../data/instagram";
+import { getEntry } from "astro:content";
+
+const site = (await getEntry("site", "site"))!.data;
 ---
 
 <section class="border-t border-pietra" aria-labelledby="instagram-title">
@@ -11,7 +14,7 @@ import { instagramPosts } from "../data/instagram";
       </div>
       <a
         class="btn btn-secondary"
-        href="https://www.instagram.com/"
+        href={site.social.instagram}
         target="_blank"
         rel="noopener noreferrer"
       >Seguici su Instagram</a>
