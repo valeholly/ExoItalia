@@ -1,0 +1,80 @@
+---
+import { instagramPosts } from "../data/instagram";
+---
+
+<section class="border-t border-pietra" aria-labelledby="instagram-title">
+  <div class="mx-auto max-w-page px-6 py-16 md:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 id="instagram-title" class="font-titoli font-semibold text-verde">Exo su Instagram</h2>
+        <p class="mt-3 max-w-prose text-body">Idee, incontri e progetti raccontati attraverso la nostra community.</p>
+      </div>
+      <a
+        class="btn btn-secondary"
+        href="https://www.instagram.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Seguici su Instagram</a>
+    </div>
+
+    <div class="mt-10">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="font-titoli font-semibold text-verde">In evidenza</h3>
+        <div class="flex gap-2">
+          <button class="btn btn-secondary instagram-prev" type="button" aria-label="Post precedente">←</button>
+          <button class="btn btn-secondary instagram-next" type="button" aria-label="Post successivo">→</button>
+        </div>
+      </div>
+      <div class="instagram-carousel overflow-x-auto" tabindex="0" aria-label="Carosello dei post Instagram">
+        <div class="flex snap-x snap-mandatory gap-6">
+          {instagramPosts.map((url) => (
+            <div class="w-full shrink-0 snap-center md:w-[min(100%,540px)]">
+              <blockquote
+                class="instagram-media"
+                data-instgrm-permalink={url}
+                data-instgrm-version="14"
+                style="background:#fff; border:0; border-radius:4px; box-shadow:none; margin:0; max-width:540px; min-width:280px; padding:0; width:100%;"
+              ></blockquote>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16">
+      <h3 class="font-titoli font-semibold text-verde">Gli ultimi post</h3>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {instagramPosts.map((url) => (
+          <div class="min-w-0">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink={url}
+              data-instgrm-version="14"
+              style="background:#fff; border:0; border-radius:4px; box-shadow:none; margin:0; max-width:540px; min-width:0; padding:0; width:100%;"
+            ></blockquote>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const carousel = document.querySelector(".instagram-carousel");
+  const previous = document.querySelector(".instagram-prev");
+  const next = document.querySelector(".instagram-next");
+
+  if (carousel instanceof HTMLElement) {
+    const move = (direction: number) => {
+      const firstSlide = carousel.querySelector(":scope > div > div");
+      const gap = 24;
+      const slideWidth = firstSlide instanceof HTMLElement ? firstSlide.getBoundingClientRect().width : carousel.clientWidth;
+      carousel.scrollBy({ left: direction * (slideWidth + gap), behavior: "smooth" });
+    };
+
+    previous?.addEventListener("click", () => move(-1));
+    next?.addEventListener("click", () => move(1));
+  }
+</script>
+
+<script async src="https://www.instagram.com/embed.js"></script>
